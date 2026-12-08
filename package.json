@@ -1,0 +1,41 @@
+{
+  "name": "fairstack-bdd-automation",
+  "version": "1.0.0",
+  "description": "Playwright + Gherkin BDD tests for the public, signed-out pages of fairstack.ai",
+  "author": "Dharmik",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bddgen": "bddgen",
+    "test": "bddgen && playwright test",
+    "test:chromium": "bddgen && playwright test --project=chromium",
+    "test:mobile": "bddgen && playwright test --project=mobile",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "test:regression": "bddgen && playwright test --grep @regression",
+    "test:a11y": "bddgen && playwright test --grep @a11y",
+    "test:seo": "bddgen && playwright test --grep @seo",
+    "test:auth": "bddgen && playwright test --project=chromium-auth",
+    "test:headed": "bddgen && playwright test --project=chromium --headed",
+    "test:list": "bddgen && playwright test --list",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint . --fix && prettier --write ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "playwright-bdd": "^9.2.1",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}
